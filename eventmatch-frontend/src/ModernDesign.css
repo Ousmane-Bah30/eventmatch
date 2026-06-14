@@ -1,0 +1,233 @@
+/* =========================================
+   MODERN DESIGN OVERHAUL (Premium & Glassmorphism)
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif !important;
+  --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 10px 30px 0 rgba(31, 38, 135, 0.05);
+  --neon-blue: rgba(24, 95, 165, 0.4);
+  --neon-green: rgba(59, 109, 17, 0.4);
+  --neon-purple: rgba(83, 74, 183, 0.4);
+}
+
+body, html, .app {
+  background: var(--bg-gradient) !important;
+  font-family: var(--font-sans);
+  background-attachment: fixed !important;
+  color: #1e293b !important;
+}
+
+/* --- Typography Upgrades --- */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+  font-weight: 700 !important;
+}
+
+/* --- GLASSMORPHISM PANELS & CARDS (LIGHT MODE) --- */
+.panel, .stat-card, .event-card, .recommendation-card {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  border-radius: 20px !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  overflow: hidden;
+}
+
+.panel:hover, .stat-card:hover, .event-card:hover, .recommendation-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 0 20px 40px 0 rgba(31, 38, 135, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* --- PREMIUM DARK GLASSMORPHISM FOR LOGIN PAGE --- */
+.auth-page {
+  background: linear-gradient(135deg, #09090b 0%, #171720 100%) !important;
+}
+
+.auth-card {
+  background: rgba(15, 23, 42, 0.4) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  color: #fff !important;
+}
+
+.auth-logo {
+  color: #fff !important;
+  text-shadow: 0 0 20px rgba(255,255,255,0.3) !important;
+}
+
+.auth-tagline {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.auth-form label {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.auth-form input, .auth-form select {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+.auth-form input:focus, .auth-form select:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2) !important;
+  color: #fff !important;
+}
+
+.auth-tab {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+.auth-tab.active {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+/* --- MODERN BUTTONS WITH MICRO-ANIMATIONS --- */
+.primary-button, .auth-submit, .search-box button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease !important;
+  z-index: 1;
+  border: none !important;
+}
+
+.primary-button::before, .auth-submit::before, .search-box button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  z-index: -1;
+}
+
+.primary-button:hover::before, .auth-submit:hover::before, .search-box button:hover::before {
+  transform: translateX(100%);
+}
+
+.primary-button.blue, .auth-submit, .search-box button {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark)) !important;
+  box-shadow: 0 4px 15px var(--neon-blue) !important;
+  color: white !important;
+}
+
+.primary-button.blue:hover, .auth-submit:hover, .search-box button:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 25px var(--neon-blue) !important;
+}
+
+.primary-button.green {
+  background: linear-gradient(135deg, var(--green), var(--green-dark)) !important;
+  box-shadow: 0 4px 15px var(--neon-green) !important;
+  color: white !important;
+}
+.primary-button.green:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 25px var(--neon-green) !important;
+}
+
+.primary-button.purple {
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark)) !important;
+  box-shadow: 0 4px 15px var(--neon-purple) !important;
+  color: white !important;
+}
+.primary-button.purple:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 25px var(--neon-purple) !important;
+}
+
+.ghost-button {
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+}
+.ghost-button:hover {
+  background: rgba(0,0,0,0.05) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* --- NAVIGATION & SIDEBAR GLASS --- */
+.role-bar, .nav, .sidebar {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* --- INPUT FIELDS & LABELS --- */
+label {
+  color: #334155 !important;
+  font-weight: 700 !important;
+}
+
+input, select, textarea {
+  border-radius: 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 2px solid transparent !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+  color: #0f172a !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  background: #fff !important;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 4px var(--neon-blue) !important;
+  transform: translateY(-2px);
+  outline: none !important;
+  color: #000 !important;
+}
+
+/* --- HERO SECTION ANIMATION --- */
+.hero-user {
+  background: linear-gradient(135deg, #0c447c 0%, #185fa5 100%) !important;
+  border-radius: 24px !important;
+  margin: 16px !important;
+  box-shadow: 0 20px 40px rgba(12, 68, 124, 0.3) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-user::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+  animation: rotateGlow 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- ICON HOVER ANIMATIONS --- */
+.stat-card .icon, .event-visual {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.stat-card:hover .icon, .event-card:hover .event-visual {
+  transform: scale(1.15) rotate(5deg) !important;
+}
+
+/* --- PULSING NOTIFICATION ALERTS --- */
+.notification-button span {
+  box-shadow: 0 0 12px #e24b4a;
+}
